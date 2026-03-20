@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "psmpstats",
+  "version": "${version}",
+  "name": "psmp-stats",
+  "description": "",
+  "authors": [
+    "William Gould"
+  ],
+  "contact": {
+    "homepage": ""
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/psmpstats/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "org.pacificsmp.psmpstats.fabric.PsmpStatsFabric"
+    ],
+    "client": [
+      "org.pacificsmp.psmpstats.fabric.client.PsmpStatsFabricClient"
+    ]
+  },
+  "mixins": [
+    "psmpstats.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "architectury": ">=19.0.1",
+    "fabric-api": "*",
+    "yamlconfig": ">=9.0.0",
+    "uilib": ">=19.0.0"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}
