@@ -17,8 +17,7 @@ public class PlayerRepository extends Repository{
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_players (" +
                 "id " + "INT PRIMARY KEY," +
-                "uuid " + "varchar(36) UNIQUE," +
-                "diamonds_mined " + "INT DEFAULT 0 NOT NULL" +
+                "uuid " + "varchar(36) UNIQUE" +
                 ")";
             sql += ";";
 
@@ -36,14 +35,4 @@ public class PlayerRepository extends Repository{
         });
     }
 
-    public void incrementDiamondsMined(UUID uuid) {
-        String query = "UPDATE psmpstats_players SET diamonds_mined = diamonds_mined + 1 WHERE uuid = ?;";
-
-        database.queue.add(connection -> {
-            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
-                preparedStatement.setString(1, uuid.toString());
-                preparedStatement.executeUpdate();
-            }
-        });
-    }
 }
