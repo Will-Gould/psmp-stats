@@ -15,7 +15,7 @@ public class PlayerAdvancementsRepository extends Repository{
     @Override
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_player_advancements (" +
-                "player_uuid " + "varchar(36)," +
+                "player_id " + "varchar(36)," +
                 "time " + "INT NOT NULL," +
                 "advancement " + "INT NOT NULL" +
                 ")";
@@ -27,8 +27,9 @@ public class PlayerAdvancementsRepository extends Repository{
     public void insertAdvancement(String playerUuid, long time, String advancementName){
         String advancementQuery = "INSERT IGNORE INTO psmpstats_advancements(name) VALUES(?);";
 
-        String playerQuery = "INSERT INTO psmpstats_player_advancements(player_uuid, time, advancement) " +
-                "VALUES(?, ?, (" +
+        String playerQuery = "INSERT INTO psmpstats_player_advancements(player_id, time, advancement) " +
+                "VALUES(("+
+                "SELECT id FROM psmpstats_players WHERE uuid = ?" +"), ?, (" +
                 "SELECT id FROM psmpstats_advancements WHERE name = ?" +
                 "));";
 
