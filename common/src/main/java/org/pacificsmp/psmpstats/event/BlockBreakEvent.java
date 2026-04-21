@@ -4,18 +4,17 @@ import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.BlockEvent;
 import dev.architectury.utils.value.IntValue;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import org.pacificsmp.psmpstats.PsmpStats;
 import org.pacificsmp.psmpstats.database.service.Services;
+
+import java.time.Instant;
 
 public class BlockBreakEvent {
 
@@ -39,7 +38,7 @@ public class BlockBreakEvent {
                 }
             }
 
-            Services.PLAYER.incrementDiamondsMined(player.getUUID());
+            Services.DIAMONDS_MINED.insertDiamondMined(player.getStringUUID(), Instant.now().getEpochSecond());
 
             return EventResult.pass();
         });

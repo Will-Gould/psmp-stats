@@ -22,8 +22,4 @@ public class PlayerService {
         // usernameService.insert(uuid, name);
     }
 
-    public void incrementDiamondsMined(UUID uuid){
-        playerRepository.incrementDiamondsMined(uuid);
-    }
-
 }
