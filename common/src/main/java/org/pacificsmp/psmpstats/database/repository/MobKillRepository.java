@@ -16,7 +16,7 @@ public class MobKillRepository extends Repository{
 
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_mob_kills (" +
-                "player_uuid " + "varchar(36) NOT NULL," +
+                "player_id " + "INT NOT NULL," +
                 "time " + "INT NOT NULL," +
                 "world " + "varchar(36) NOT NULL," +
                 "x " + "INT NOT NULL," +
@@ -32,8 +32,10 @@ public class MobKillRepository extends Repository{
     public void insertMobKill(String playerUuid, long time, String worldName, int x, int y, int z, LivingEntity mob) {
         String causeQuery = "INSERT IGNORE INTO psmpstats_mobs(name) VALUES(?);";
 
-        String deathQuery = "INSERT INTO psmpstats_mob_kills(player_uuid, time, world, x, y, z, mob) " +
-                "VALUES(?, ?, ?, ?, ?, ?, (" +
+        String deathQuery = "INSERT INTO psmpstats_mob_kills(player_id, time, world, x, y, z, mob) " +
+                "VALUES(("+
+                "SELECT id FROM psmpstats_players WHERE uuid = ?" +
+                "), ?, ?, ?, ?, ?, (" +
                 "SELECT id FROM psmpstats_mobs WHERE name = ?" +
                 "));";
 

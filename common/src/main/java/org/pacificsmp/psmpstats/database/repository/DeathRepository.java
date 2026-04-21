@@ -14,7 +14,7 @@ public class DeathRepository {
 
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_deaths (" +
-                "player_uuid " + "varchar(36) NOT NULL," +
+                "player_id " + "INT NOT NULL," +
                 "time " + "INT NOT NULL," +
                 "world " + "varchar(36) NOT NULL," +
                 "x " + "INT NOT NULL," +
@@ -30,8 +30,10 @@ public class DeathRepository {
     public void insertDeath(String playerUuid, long time, String worldName, int x, int y, int z, String cause) {
         String causeQuery = "INSERT IGNORE INTO psmpstats_causes(name) VALUES(?);";
 
-        String deathQuery = "INSERT INTO psmpstats_deaths(player_uuid, time, world, x, y, z, cause) " +
-                "VALUES(?, ?, ?, ?, ?, ?, (" +
+        String deathQuery = "INSERT INTO psmpstats_deaths(player_id, time, world, x, y, z, cause) " +
+                "VALUES(("+
+                "SELECT id FROM psmpstats_players WHERE uuid = ?" +")," +
+                " ?, ?, ?, ?, ?, (" +
                 "SELECT id FROM psmpstats_causes WHERE name = ?" +
                 "));";
 

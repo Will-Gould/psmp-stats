@@ -15,8 +15,8 @@ public class CombatRepository extends Repository{
     @Override
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_combat (" +
-                "player_uuid " + "varchar(36) NOT NULL," +
-                "victim_uuid " + "varchar(36) NOT NULL," +
+                "player_id " + "INT NOT NULL," +
+                "victim_id " + "INT NOT NULL," +
                 "time " + "INT NOT NULL," +
                 "world " + "varchar(36) NOT NULL," +
                 "x " + "INT NOT NULL," +
@@ -31,8 +31,12 @@ public class CombatRepository extends Repository{
 
     public void insertCombat(String playerUuid, String victimUuid, long time, String worldName, int x, int y, int z){
         database.queue.add(connection -> {
-            String combatQuery = "INSERT INTO psmpstats_combat(player_uuid, victim_uuid, time, world, x, y, z) " +
-                    "VALUES(?, ?, ?, ?, ?, ?, ?);"
+            String combatQuery = "INSERT INTO psmpstats_combat(player_id, victim_id, time, world, x, y, z) " +
+                    "VALUES((" +
+                    "SELECT id FROM psmpstats_players WHERE uuid = ?" +
+                    "), ("+
+                    "SELECT id FROM psmpstats_players WHERE uuid = ?" +
+                    "), ?, ?, ?, ?, ?);"
                     ;
             try (PreparedStatement blockStatement = connection.prepareStatement(combatQuery)) {
                 blockStatement.setString(1, playerUuid);
