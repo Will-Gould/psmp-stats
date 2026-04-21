@@ -12,5 +12,6 @@ public interface Services {
     AdvancementsService ADVANCEMENTS = new AdvancementsService(PsmpStats.getDatabase());
     PlayerAdvancementsService PLAYER_ADVANCEMENTS = new PlayerAdvancementsService(PsmpStats.getDatabase());
     CombatService COMBAT = new CombatService(PsmpStats.getDatabase());
+    DiamondsMinedService DIAMONDS_MINED = new DiamondsMinedService(PsmpStats.getDatabase());
 
 }
