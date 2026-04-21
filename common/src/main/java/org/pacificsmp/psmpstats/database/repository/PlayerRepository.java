@@ -17,7 +17,7 @@ public class PlayerRepository extends Repository{
     public void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS psmpstats_players (" +
                 "id " + "INT PRIMARY KEY," +
-                "uuid " + "varchar(36) UNIQUE" +
+                "uuid " + "varchar(36) UNIQUE," +
                 "diamonds_mined " + "INT DEFAULT 0 NOT NULL" +
                 ")";
             sql += ";";
