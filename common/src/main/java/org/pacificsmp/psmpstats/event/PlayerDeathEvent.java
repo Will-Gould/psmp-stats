@@ -16,6 +16,7 @@ public class PlayerDeathEvent {
                 return EventResult.pass();
             }
 
+            // insert death record
             Instant i = Instant.now();
             Services.DEATH.insertDeath(
                     player.getStringUUID(),
@@ -26,6 +27,25 @@ public class PlayerDeathEvent {
                     player.getBlockZ(),
                     Util.determineCause(livingEntity, damageSource)
             );
+
+            // insert combat record
+            if(livingEntity.getKillCredit() instanceof Player killer){
+
+                // check if self-inflicted
+                if(killer.getUUID().equals(player.getUUID())){
+                    return EventResult.pass();
+                }
+
+                Services.COMBAT.insertCombat(
+                        killer.getStringUUID(), // killer
+                        player.getStringUUID(), // victim
+                        i.getEpochSecond(),
+                        player.level().dimension().identifier().toString(),
+                        player.getBlockX(),
+                        player.getBlockY(),
+                        player.getBlockZ()
+                );
+            }
 
             return EventResult.pass();
         });
