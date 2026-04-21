@@ -2,7 +2,7 @@ package org.pacificsmp.psmpstats.event;
 
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.EntityEvent;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import org.pacificsmp.psmpstats.database.service.Services;
@@ -18,7 +18,7 @@ public class MobDeathEvent {
                 return EventResult.pass();
             }
 
-            if(entity instanceof Monster){
+            if(entity instanceof Monster || entity instanceof EnderDragon){
                 if(entity.getKillCredit() instanceof Player player){
                     Services.MOB_KILL.insertMobKill(
                             player.getStringUUID(),

@@ -11,5 +11,6 @@ public interface Services {
     MobKillService MOB_KILL = new MobKillService(PsmpStats.getDatabase());
     AdvancementsService ADVANCEMENTS = new AdvancementsService(PsmpStats.getDatabase());
     PlayerAdvancementsService PLAYER_ADVANCEMENTS = new PlayerAdvancementsService(PsmpStats.getDatabase());
+    CombatService COMBAT = new CombatService(PsmpStats.getDatabase());
 
 }

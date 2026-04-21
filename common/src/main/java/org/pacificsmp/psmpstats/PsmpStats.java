@@ -56,6 +56,7 @@ public final class PsmpStats {
         Services.MOB_KILL.createTable();
         Services.ADVANCEMENTS.createTable();
         Services.PLAYER_ADVANCEMENTS.createTable();
+        Services.COMBAT.createTable();
 
         long end = System.currentTimeMillis();
         LOGGER.info("Database prepared in {}ms.", end - start);
